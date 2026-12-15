@@ -1,0 +1,66 @@
+name: Prepare phpBB release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: phpbb-release
+  queue: max
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build phpBB ZIP
+        id: package
+        shell: bash
+        run: |
+          name=$(jq -er '.name | select(test("^[a-z0-9]+/[a-z0-9]+$"))' composer.json)
+          version=$(jq -er '.version | select(test("^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"))' composer.json)
+          tag="v$version"
+          archive="${name#*/}-$tag.zip"
+
+          git archive --format=zip --prefix="$name/" --output="$archive" "$GITHUB_SHA" -- \
+            . ':!.github' ':!.gitignore' ':!composer.lock'
+          unzip -tq "$archive"
+
+          printf 'tag=%s\narchive=%s\n' "$tag" "$archive" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare draft release and changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.package.outputs.tag }}
+          RELEASE_ARCHIVE: ${{ steps.package.outputs.archive }}
+        shell: bash
+        run: |
+          if release=$(gh release view "$RELEASE_TAG" --json isDraft,targetCommitish,assets); then
+            if jq -e '.isDraft == false' <<< "$release" > /dev/null; then
+              echo "::notice::$RELEASE_TAG is already published. Bump composer.json for the next release."
+              exit 0
+            fi
+            if ! jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha' <<< "$release" > /dev/null; then
+              echo "::error::The $RELEASE_TAG draft targets a different commit. Bump the version or resolve the existing draft."
+              exit 1
+            fi
+            if ! jq -e --arg name "$RELEASE_ARCHIVE" 'any(.assets[]; .name == $name and .state == "uploaded")' <<< "$release" > /dev/null; then
+              gh release upload "$RELEASE_TAG" "$RELEASE_ARCHIVE" --clobber
+            fi
+            exit 0
+          fi
+
+          if tagged_commit=$(git rev-parse --verify --quiet "refs/tags/$RELEASE_TAG^{commit}") && [[ "$tagged_commit" != "$GITHUB_SHA" ]]; then
+            echo "::error::Tag $RELEASE_TAG already points to a different commit. Bump composer.json for this release."
+            exit 1
+          fi
+
+          gh release create "$RELEASE_TAG" "$RELEASE_ARCHIVE" --draft \
+            --title "$RELEASE_TAG" --target "$GITHUB_SHA" --generate-notes
