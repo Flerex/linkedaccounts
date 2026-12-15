@@ -14,17 +14,6 @@ if (!defined('IN_PHPBB'))
 	exit;
 }
 
-if (empty($lang) || !is_array($lang))
-{
-	$lang = array();
-}
-
-$lang = array_merge($lang, array(
-
-	'ACL_U_SWITCH_ACCOUNTS'                  => 'Може да прелази са једног налога на други',
-	'ACL_U_LINK_ACCOUNTS'                    => 'Може да повезује налоге',
-	'ACL_A_LINK_ACCOUNTS'                    => 'Може да управља везама између налога',
-	'ACL_U_POST_AS_ACCOUNT'                  => 'Може да објављује са једног од својих повезаних налога',
-	'ACL_U_VIEW_OTHER_USERS_LINKED_ACCOUNTS' => 'Може да види повезане налоге других корисника',
-
-));
+$linkedaccounts_serbian_cyrillic = true;
+require __DIR__ . '/../sr/permissions_linkedaccounts.php';
+unset($linkedaccounts_serbian_cyrillic);

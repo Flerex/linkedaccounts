@@ -49,37 +49,31 @@ class linking_service
 	/**
 	 * Unlinks the given accounts from the current user
 	 *
-	 * @param array $links   An array with the accounts IDs
-	 * @param int   $account The id of the account whose links
-	 *                       to accounts in $links will be removed
+	 * @param array    $links   An array with the accounts IDs
+	 * @param int|null $account The id of the account whose links
+	 *                          to accounts in $links will be removed
 	 *
 	 * @return void
 	 */
-	public function remove_links(array $links, int $account = null): void
+	public function remove_links(array $links, ?int $account = null): void
 	{
+		if (!$links)
+		{
+			return;
+		}
 
 		if (!$account)
 		{
 			$account = $this->user->data['user_id'];
 		}
-		$sql_where = '';
-		$len = count($links);
-		foreach ($links as $key => $acc)
-		{
-			$sql_where .= '(user_id = ' . (int) $acc . ' OR linked_user_id = ' . (int) $acc . ')';
-
-			if ($key != $len - 1)
-			{
-				$sql_where .= ' OR ';
-			}
-		}
+		$links = array_map('intval', $links);
 
 		$sql = 'DELETE FROM ' . $this->linkedaccounts_table . '
 			WHERE (user_id = ' . (int) $account . ' OR linked_user_id = ' . (int) $account . ')
-			AND (' . $sql_where . ')';
+			AND (' . $this->db->sql_in_set('user_id', $links) . '
+				OR ' . $this->db->sql_in_set('linked_user_id', $links) . ')';
 
 		$this->db->sql_query($sql);
-
 	}
 
 	/**
@@ -136,7 +130,7 @@ class linking_service
 	 * @param int|null $id
 	 * @return bool
 	 */
-	public function user_exceeds_max_links(int $id = null): bool
+	public function user_exceeds_max_links(?int $id = null): bool
 	{
 
 		$max_links = (int) $this->config['flerex_linkedaccounts_max_links'];
@@ -153,27 +147,27 @@ class linking_service
 	 * Obtain a list of the accounts linked
 	 * to the current user.
 	 *
-	 * @param int $id
+	 * @param int|null $id
 	 * @return array An array of (int) IDs
 	 */
-	public function get_linked_accounts(int $id = null): array
+	public function get_linked_accounts(?int $id = null): array
 	{
 		if (!$id)
 		{
 			$id = $this->user->data['user_id'];
 		}
 
-		$sql = 'SELECT u.user_id, u.user_type, u.user_email, u.user_colour, u.username, u.user_avatar, u.user_avatar_type, u.user_avatar_height, u.user_avatar_width, u.user_posts, u.user_rank, l.created_at
-			FROM ' . USERS_TABLE . ' u
-			LEFT JOIN ' . $this->linkedaccounts_table . ' l
+		$sql = sprintf('SELECT u.user_id, u.user_type, u.user_email, u.user_colour, u.username, u.user_avatar, u.user_avatar_type, u.user_avatar_height, u.user_avatar_width, u.user_posts, u.user_rank, l.created_at
+			FROM %1$s u
+			LEFT JOIN %2$s l
 			ON u.user_id = l.linked_user_id
-			WHERE l.user_id = ' . (int) $id . '
+			WHERE l.user_id = %3$d
 			UNION
 			SELECT u.user_id, u.user_type, u.user_email, u.user_colour, u.username, u.user_avatar, u.user_avatar_type, u.user_avatar_height, u.user_avatar_width, u.user_posts, u.user_rank, l.created_at
-			FROM ' . USERS_TABLE . ' u
-			LEFT JOIN ' . $this->linkedaccounts_table . ' l
+			FROM %1$s u
+			LEFT JOIN %2$s l
 			ON u.user_id = l.user_id
-			WHERE l.linked_user_id = ' . (int) $id;
+			WHERE l.linked_user_id = %3$d', USERS_TABLE, $this->linkedaccounts_table, $id);
 
 		$result = $this->db->sql_query($sql);
 
