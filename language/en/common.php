@@ -39,14 +39,14 @@ $lang = array_merge($lang, array(
 	'LINKING_ACCOUNT'                           => 'Account linking',
 	'ACCOUNT_LINKING_EXPLAIN'                   => 'Here you must provide the credentials of the account you want to link to.',
 	'FIND_ACCOUNT'                              => 'Find account',
-	'CURRENT_PASSWORD_EXPLAIN_LINKACCOUNTS'     => 'You must enter your current password if you wish to create a link to the previous account.',
+	'CURRENT_PASSWORD_EXPLAIN_LINKACCOUNTS'     => 'Enter your current password to confirm the link.',
 	'EMPTY_FIELDS'                              => 'Username and password cannot be empty.',
 	'INCORRECT_LINKED_ACCOUNT_CREDENTIALS'      => 'The provided credentials don’t match any account.',
 	'SAME_ACCOUNT'                              => 'You cannot link this account to itself!',
 	'INACTIVE_ACCOUNT'                          => 'The account you are trying to link to appears to be inactive.',
 	'BANNED_ACCOUNT'                            => 'The account you are trying to link to appears to be banned.',
 	'ALREADY_LINKED'                            => 'You are already linked to this account.',
-	'MAX_LINKS_EXCEEDED'                        => 'You have exceeded the maximum number of links allowed.',
+	'MAX_LINKS_EXCEEDED'                        => 'You’ve reached the maximum number of links allowed.',
 
 	// Switching process
 	'ACCOUNTS_SWITCHED'                         => 'Accounts switched successfully.',
@@ -56,9 +56,9 @@ $lang = array_merge($lang, array(
 	'ADM_LINKED_ACCOUNTS_OVERVIEW'              => 'Overview',
 	'ADM_LINKED_ACCOUNTS_OVERVIEW_EXPLAIN'      => 'In this section you’ll find some usage statistics along with a list with the users that have links to other accounts.',
 	'LINKED_ACCOUNTS_COUNT'                     => 'Users with links',
-	'LINKED_ACCOUNTS_COUNT_EXPLAIN'             => 'Amount of accounts that have at least one link.',
+	'LINKED_ACCOUNTS_COUNT_EXPLAIN'             => 'Number of accounts with at least one link.',
 	'LINK_COUNT'                                => 'Links',
-	'LINK_COUNT_EXPLAIN'                        => 'Total amount of links created.',
+	'LINK_COUNT_EXPLAIN'                        => 'Total number of links created.',
 	'NO_ACCOUNTS_LINKED'                        => 'There are no accounts with links.',
 
 	// ACP Management Module
@@ -76,7 +76,7 @@ $lang = array_merge($lang, array(
 	'CONF_AJAX'                                 => 'Use AJAX when switching accounts',
 	'CONF_AJAX_EXPLAIN'                         => 'Enabling this option will redirect you automatically, without having to go through the “Information” page. Users with no AJAX support will go through that page anyway.',
 	'CONF_RETURN_TO_INDEX'                      => 'Return to index when switching accounts',
-	'CONF_RETURN_TO_INDEX_EXPLAIN'              => 'If not enabled switching accounts will return to the same page by default.',
+	'CONF_RETURN_TO_INDEX_EXPLAIN'              => 'When this option is disabled, switching accounts returns you to the same page.',
 	'CONF_PRIVATE_LINKS'                        => 'Private links',
 	'CONF_PRIVATE_LINKS_EXPLAIN'                => 'Setting this option to “yes” will hide the switching menu when a user doesn’t have switching permissions, even when the account has links. This could be a security hazard and it is recommended to be left disabled.',
 	'CONF_PRESERVE_ADMIN_SESSION'               => 'Preserve administration session',

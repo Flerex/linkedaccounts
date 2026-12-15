@@ -40,13 +40,13 @@ $lang = array_merge($lang, array(
 	'ACCOUNT_LINKING_EXPLAIN'                   => 'Hier musst du die Zugangsdaten des Accounts, den du verbinden möchtest, eingeben.',
 	'FIND_ACCOUNT'                              => 'Account finden',
 	'CURRENT_PASSWORD_EXPLAIN_LINKACCOUNTS'     => 'Du musst dein derzeitiges Passwort eingeben, um einen Account zu verbinden.',
-	'EMPTY_FIELDS'                              => 'Benutername und Passwort können nicht leer sein.',
+	'EMPTY_FIELDS'                              => 'Benutzername und Passwort dürfen nicht leer sein.',
 	'INCORRECT_LINKED_ACCOUNT_CREDENTIALS'      => 'Die eingegebenen Zugangsdaten stimmen mit keinem vorhandenen Account überein.',
 	'SAME_ACCOUNT'                              => 'Du kannst diesen Account nicht mit ihm selbst verbinden!',
 	'INACTIVE_ACCOUNT'                          => 'Der Account, den du verbinden möchtest, scheint inaktiv zu sein.',
 	'BANNED_ACCOUNT'                            => 'Der Account, den du verbinden möchtest, scheint gebannt zu sein.',
 	'ALREADY_LINKED'                            => 'Du bist schon mit diesem Account verbunden.',
-	'MAX_LINKS_EXCEEDED'                        => 'Du hast die maximale Anzahl an erlaubten Verbindungen überschritten.',
+	'MAX_LINKS_EXCEEDED'                        => 'Du hast die maximal zulässige Anzahl an Verbindungen erreicht.',
 
 	// Switching process
 	'ACCOUNTS_SWITCHED'                         => 'Accounts erfolgreich gewechselt.',
@@ -81,8 +81,8 @@ $lang = array_merge($lang, array(
 	'CONF_PRIVATE_LINKS_EXPLAIN'                => 'Diese Option auf "Ja" zu setzen wird das Wechselmenü verstecken, wenn der Benutzer keine Berechtigungen für das Wechseln hat, auch wenn der Account bereits Verbindungen besitzt. Dies kann ein Sicherheitsrisiko darstellen und es wird empfohlen, diese Option deaktiviert zu lassen.',
 	'CONF_PRESERVE_ADMIN_SESSION'               => 'Admin-Sitzung erhalten',
 	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'Wenn diese Option eingeschaltet ist und ein Administrator bereits das Passwort erneut eingegeben hat, wird er beim Wechseln des Accounts nicht noch einmal nach dem Passwort gefragt. Es ist empfohlen, diese Option deaktiviert zu lassen.',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Preserve online status visibility',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'When this option is enabled, if an account that is hidden switches to a linked account, the linked account will continue being hidden, regardless of its preference.',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Sichtbarkeit des Onlinestatus beibehalten',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'Wenn diese Option aktiviert ist, bleibst du beim Wechsel von einem verborgenen zu einem verbundenen Account verborgen, unabhängig von dessen Einstellungen.',
 	'CONF_MAX_LINKS'                            => 'Maximale Anzahl an Verbindungen',
 	'CONF_MAX_LINKS_EXPLAIN'                    => 'Die maximale Anzahl an erlaubten Verbindungen pro Account. Diese Nummer zu reduzieren wird keine bereits bestehenden Verbindungen aufheben. Nutze 0, um unendlich viele Verbindungen zu erlauben (Standard)',
 

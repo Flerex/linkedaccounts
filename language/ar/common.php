@@ -47,7 +47,7 @@ $lang = array_merge($lang, array(
 	'INACTIVE_ACCOUNT'                          => 'يبدو أن الحساب الذي تحاول الربط به غير مفعل.',
 	'BANNED_ACCOUNT'                            => 'يبدو أن الحساب الذي تحاول الربط به محظور.',
 	'ALREADY_LINKED'                            => 'حسابك مرتبط مسبقاً بهذا الحساب.',
-	'MAX_LINKS_EXCEEDED'                        => 'You have exceeded the maximum number of links allowed.',
+	'MAX_LINKS_EXCEEDED'                        => 'لقد بلغت الحد الأقصى المسموح به لروابط الحسابات.',
 
 	// Switching process
 	'ACCOUNTS_SWITCHED'                         => 'تم التحويل بين الحسابات بنجاح.',
@@ -80,14 +80,14 @@ $lang = array_merge($lang, array(
 	'CONF_RETURN_TO_INDEX_EXPLAIN'              => 'اختيارك “نعم” يعني العودة إلى الصفحة الرئيسية للمنتدى عند الإنتقال بين الحسابات. اختيارك “لا” يعني العودة إلى نفس الصفحة بصورة افتراضية.',
 	'CONF_PRIVATE_LINKS'                        => 'إخفاء الحسابات ',
 	'CONF_PRIVATE_LINKS_EXPLAIN'                => 'اختيارك “نعم” يعني اخفاء الحسابات المربوطة من القائمة المنسدلة عند عدم امتلاك العضو لصلاحيات ربط الحسابات. ننصح بتعطيل هذا الخيار لكي تتجنب أي مخاطر أمنية.',
-	'CONF_PRESERVE_ADMIN_SESSION'               => 'Preserve administration session',
-	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'When this option is enabled, if an administrator has already re-typed his password, they will not be asked for a password again when switching accounts. It is recommended to leave this setting disabled.',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Preserve online status visibility',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'When this option is enabled, if an account that is hidden switches to a linked account, the linked account will continue being hidden, regardless of its preference.',
-	'CONF_MAX_LINKS'                            => 'Maximum links',
-	'CONF_MAX_LINKS_EXPLAIN'                    => 'The maximum allowed links per account. Reducing this number will not remove already created links. Use 0 to allow infinite links (default).',
+	'CONF_PRESERVE_ADMIN_SESSION'               => 'الإبقاء على جلسة الإدارة',
+	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'عند تفعيل هذا الخيار، لا يُطلب من المدير الذي أعاد إدخال كلمة مروره إدخالها مرة أخرى عند التبديل بين الحسابات. يُنصح بترك هذا الخيار معطّلًا.',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'الإبقاء على ظهور حالة الاتصال',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'عند تفعيل هذا الخيار، إذا انتقلت من حساب يخفي حالة اتصاله إلى حساب مربوط، فستظل حالة اتصالك مخفية بغض النظر عن إعداد الحساب الآخر.',
+	'CONF_MAX_LINKS'                            => 'الحد الأقصى لروابط الحسابات',
+	'CONF_MAX_LINKS_EXPLAIN'                    => 'الحد الأقصى لعدد الروابط المسموح بها لكل حساب. خفض هذا العدد لا يزيل الروابط الموجودة. استخدم 0 للسماح بعدد غير محدود من الروابط (القيمة الافتراضية).',
 
 	// Posting as
-	'POSTING_AS'                                => 'Posting as',
+	'POSTING_AS'                                => 'النشر باسم',
 
 ));
