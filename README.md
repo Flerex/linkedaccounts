@@ -17,5 +17,11 @@ Linked Accounts is a phpBB extension that allows your users to link all their ow
 - 📦 [Download the latest release](https://github.com/Flerex/linkedaccounts/releases).
 - 🐞 Report bugs to the [Issue Tracker](https://github.com/Flerex/linkedaccounts/issues).
 
+## Releasing
+
+Open development pull requests against `develop`. For a release, bump the stable version in `composer.json` and merge the release changes into `main` through a pull request. Use a merge commit to retain the release branch history.
+
+GitHub Actions prepares a draft `v<version>` release with a generated changelog and attaches `linkedaccounts-v<version>.zip`. Review the draft, then use that ZIP for [phpBB Extensions Database review](https://www.phpbb.com/extensions/rules-and-policies/validation-policy/). The archive contains `flerex/linkedaccounts/` so it can also be extracted into a phpBB installation's `ext/` directory.
+
 ## License
-[GNU Public License v2](https://github.com/Flerex/linkedaccounts/blob/master/license.txt)
+[GNU Public License v2](license.txt)
