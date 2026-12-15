@@ -81,8 +81,8 @@ $lang = array_merge($lang, array(
 	'CONF_PRIVATE_LINKS_EXPLAIN'                => 'Ez a beállítás “igen” állapotban elrejti a fiókváltás menüt amikor egy felhasználónak nincsen fiókváltási joga, akkor is ha van párosított fiókja. Ez egy biztonsági rés lehet és javasolt kikapcsoltan hagyni.',
 	'CONF_PRESERVE_ADMIN_SESSION'               => 'Admin munkamenet megtartása',
 	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'Amikor ez az opció engedélyezett, ha egy adminisztrátor már újra megadta a jelszavát, nem kell megint megadniuk amikor fiókot váltanak. Javasolt ezt a beállítást kikapcsolva hagyni.',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Preserve online status visibility',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'When this option is enabled, if an account that is hidden switches to a linked account, the linked account will continue being hidden, regardless of its preference.',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Az online állapot láthatóságának megtartása',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'Ha ez a beállítás be van kapcsolva, rejtett fiókról párosított fiókra váltva az online állapotod rejtve marad, függetlenül a másik fiók beállításától.',
 	'CONF_MAX_LINKS'                            => 'Maximum párosítások',
 	'CONF_MAX_LINKS_EXPLAIN'                    => 'A maximum párosítások száma fiókonként. Ennek a számnak a csökkentése nem távolítja el a már létrehozott párosításokat. Legyen 0, hogy végtelen számú párosítást engedélyezzen (alapbeállítás).',
 

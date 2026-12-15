@@ -46,7 +46,7 @@ $lang = array_merge($lang, array(
 	'INACTIVE_ACCOUNT'                          => 'Wygląda na to, że profil, z którym chcesz połączyć swoje konto, jest nieaktywny.',
 	'BANNED_ACCOUNT'                            => 'Wygląda na to, że profil, z którym chcesz połączyć swoje konto, jest zbanowany.',
 	'ALREADY_LINKED'                            => 'Jesteś już połączony z tym profilem.',
-	'MAX_LINKS_EXCEEDED'                        => 'You have exceeded the maximum number of links allowed.',
+	'MAX_LINKS_EXCEEDED'                        => 'Osiągnięto maksymalną liczbę dozwolonych połączeń.',
 
 	// Switching process
 	'ACCOUNTS_SWITCHED'                         => 'Pomyślnie połączono profile.',
@@ -79,14 +79,14 @@ $lang = array_merge($lang, array(
 	'CONF_RETURN_TO_INDEX_EXPLAIN'              => 'Jeśli wyłączone, przełączenie profili spowoduje powrót do wcześniej odwiedzonej strony.',
 	'CONF_PRIVATE_LINKS'                        => 'Prywatne połączenia',
 	'CONF_PRIVATE_LINKS_EXPLAIN'                => 'Ustawienie TAK spowoduje, że menu przełączania zostanie ukryte w sytuacji, gdy użytkownik nie będzie posiadał niezbędnych uprawnień, nawet gdy jego konto posiada połączenia. Może to spowodować zmniejszenie bezpieczeństwa i dlatego zaleca się, aby pozostawić tę opcję wyłączoną.',
-	'CONF_PRESERVE_ADMIN_SESSION'               => 'Preserve administration session',
-	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'When this option is enabled, if an administrator has already re-typed his password, they will not be asked for a password again when switching accounts. It is recommended to leave this setting disabled.',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Preserve online status visibility',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'When this option is enabled, if an account that is hidden switches to a linked account, the linked account will continue being hidden, regardless of its preference.',
-	'CONF_MAX_LINKS'                            => 'Maximum links',
-	'CONF_MAX_LINKS_EXPLAIN'                    => 'The maximum allowed links per account. Reducing this number will not remove already created links. Use 0 to allow infinite links (default).',
+	'CONF_PRESERVE_ADMIN_SESSION'               => 'Zachowaj sesję administracyjną',
+	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'Po włączeniu tej opcji administrator, który już ponownie podał hasło, nie będzie musiał wpisywać go jeszcze raz przy przełączaniu profilu. Zaleca się pozostawienie tej opcji wyłączonej.',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Zachowaj widoczność statusu online',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'Po włączeniu tej opcji przy przejściu z profilu ukrytego na profil połączony status online pozostanie ukryty, niezależnie od ustawień drugiego profilu.',
+	'CONF_MAX_LINKS'                            => 'Maksymalna liczba połączeń',
+	'CONF_MAX_LINKS_EXPLAIN'                    => 'Maksymalna liczba połączeń na profil. Zmniejszenie tej liczby nie usuwa istniejących połączeń. Wpisz 0, aby zezwolić na nieograniczoną liczbę połączeń (wartość domyślna).',
 
 	// Posting as
-	'POSTING_AS'                                => 'Posting as',
+	'POSTING_AS'                                => 'Opublikuj jako',
 
 ));

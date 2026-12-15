@@ -80,9 +80,9 @@ $lang = array_merge($lang, array(
 	'CONF_PRIVATE_LINKS'                        => 'ลิงก์ส่วนตัว',
 	'CONF_PRIVATE_LINKS_EXPLAIN'                => 'การตั้งค่าตัวเลือกนี้เป็น "ใช่" จะซ่อนเมนูการสลับเมื่อผู้ใช้ไม่มีสิทธิ์ในการสลับแม้ว่าบัญชีจะลิงก์ นี่อาจเป็นอันตรายด้านความปลอดภัยและขอแนะนําให้ปิดการใช้งานทิ้งไว้',
 	'CONF_PRESERVE_ADMIN_SESSION'               => 'รักษาเซสชันการดูแล',
-	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'เมื่อเปิดใช้งานตัวเลือกนี้ ขอแนะนําให้ปิดใช้งานการตั้งค่านี้',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Preserve online status visibility',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'When this option is enabled, if an account that is hidden switches to a linked account, the linked account will continue being hidden, regardless of its preference.',
+	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'เมื่อเปิดใช้ตัวเลือกนี้ ผู้ดูแลระบบที่ป้อนรหัสผ่านซ้ำแล้วจะไม่ต้องป้อนอีกเมื่อสลับบัญชี แนะนำให้ปิดตัวเลือกนี้ไว้',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'คงการตั้งค่าการแสดงสถานะออนไลน์',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'เมื่อเปิดใช้ตัวเลือกนี้ หากสลับจากบัญชีที่ซ่อนสถานะออนไลน์ไปยังบัญชีที่เชื่อมโยง สถานะออนไลน์จะยังคงถูกซ่อนโดยไม่ขึ้นกับการตั้งค่าของบัญชีปลายทาง',
 	'CONF_MAX_LINKS'                            => 'การเชื่อมโยงสูงสุด',
 	'CONF_MAX_LINKS_EXPLAIN'                    => 'ลิงก์สูงสุดที่อนุญาตต่อบัญชี การลดจํานวนนี้จะไม่เอาการเชื่อมโยงที่สร้างขึ้นออก ใช้ 0 เพื่ออนุญาตการเชื่อมโยงที่ไม่มีที่สิ้นสุด (ค่าเริ่มต้น)',
 

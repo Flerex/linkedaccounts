@@ -46,7 +46,7 @@ $lang = array_merge($lang, array(
 	'INACTIVE_ACCOUNT'                          => 'Аккаунт, который вы пытаетесь привязать, неактивен.',
 	'BANNED_ACCOUNT'                            => 'Аккаунт, который вы пытаетесь привязать, заблокирован.',
 	'ALREADY_LINKED'                            => 'Вы уже привязаны к этому аккаунту.',
-	'MAX_LINKS_EXCEEDED'                        => 'You have exceeded the maximum number of links allowed.',
+	'MAX_LINKS_EXCEEDED'                        => 'Достигнуто максимальное число привязок.',
 
 	// Switching process
 	'ACCOUNTS_SWITCHED'                         => 'Аккаунт успешно переключен.',
@@ -81,10 +81,10 @@ $lang = array_merge($lang, array(
 	'CONF_PRIVATE_LINKS_EXPLAIN'                => 'Изменение этой настройки на “да” скроет настройку переключения аккаунтов, даже если у него есть привязки. Это может привести к проблемам безопасности, желательно использовать значение “нет”',
 	'CONF_PRESERVE_ADMIN_SESSION'               => 'Высший приоритет сессии администратора',
 	'CONF_PRESERVE_ADMIN_SESSION_EXPLAIN'       => 'Если эта опция включена, и администратор уже ввёл свой пароль, он не будет заново запрошен при переключении аккаунта. Рекомендовано оставить эту настройку отключенной.',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Preserve online status visibility',
-	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'When this option is enabled, if an account that is hidden switches to a linked account, the linked account will continue being hidden, regardless of its preference.',
-	'CONF_MAX_LINKS'                            => 'Maximum links',
-	'CONF_MAX_LINKS_EXPLAIN'                    => 'The maximum allowed links per account. Reducing this number will not remove already created links. Use 0 to allow infinite links (default).',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION'         => 'Сохранять видимость статуса «в сети»',
+	'CONF_PRESERVE_VIEW_ONLINE_SESSION_EXPLAIN' => 'Если этот параметр включён, при переходе со скрытого аккаунта на привязанный статус «в сети» останется скрытым независимо от настроек нового аккаунта.',
+	'CONF_MAX_LINKS'                            => 'Максимальное число привязок',
+	'CONF_MAX_LINKS_EXPLAIN'                    => 'Максимальное число привязок на аккаунт. Уменьшение этого значения не удаляет существующие привязки. Укажите 0, чтобы разрешить неограниченное число привязок (значение по умолчанию).',
 
 	// Posting as
 	'POSTING_AS'                                => 'Ответить как',
