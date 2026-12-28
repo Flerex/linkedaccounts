@@ -45,6 +45,9 @@ class main_module
 	/** @var language $language */
 	protected $language;
 
+	/** @var \phpbb\auth\auth $auth */
+	protected $auth;
+
 	/** @var factory $db */
 	protected $db;
 
@@ -72,9 +75,10 @@ class main_module
 	 */
 	public function main($id, $mode): void
 	{
-		global $config, $request, $template, $user, $db, $phpbb_container;
+		global $auth, $config, $request, $template, $user, $db, $phpbb_container;
 		global $phpbb_root_path, $phpEx, $phpbb_admin_path;
 
+		$this->auth = $auth;
 		$this->config = $config;
 		$this->request = $request;
 		$this->template = $template;
@@ -275,6 +279,42 @@ class main_module
 	}
 
 	/**
+	 * Stops the request if any of the accounts is a founder or holds an
+	 * administrator permission that the current administrator does not have.
+	 *
+	 * @param array $user_ids IDs of the accounts about to be linked
+	 *
+	 * @return void
+	 */
+	private function check_link_privileges(array $user_ids): void
+	{
+		$sql = 'SELECT user_id
+			FROM ' . USERS_TABLE . '
+			WHERE ' . $this->db->sql_in_set('user_id', $user_ids) . '
+				AND user_type = ' . USER_FOUNDER;
+		$result = $this->db->sql_query_limit($sql, 1);
+		$founder = $this->db->sql_fetchrow($result);
+		$this->db->sql_freeresult($result);
+
+		if ($founder)
+		{
+			$this->language->add_lang('acp/users');
+			trigger_error($this->language->lang('NOT_MANAGE_FOUNDER') . adm_back_link($this->u_action), E_USER_WARNING);
+		}
+
+		// Global permissions are stored under forum 0
+		$permissions = $this->auth->acl_get_list($user_ids, false, 0);
+
+		foreach (array_keys($permissions[0] ?? array()) as $permission)
+		{
+			if (strpos($permission, 'a_') === 0 && !$this->auth->acl_get($permission))
+			{
+				trigger_error($this->language->lang('NO_AUTH_OPERATION') . adm_back_link($this->u_action), E_USER_WARNING);
+			}
+		}
+	}
+
+	/**
 	 * Controller for the management mode
 	 *
 	 * @return void
@@ -371,7 +411,25 @@ class main_module
 			include($this->phpbb_root_path . 'includes/functions_user.' . $this->phpEx);
 			user_get_id_name($id_ary, $name_ary);
 
+			$id_ary = array_diff(array_map('intval', (array) $id_ary), array($current_account, ANONYMOUS));
+
+			if (empty($id_ary))
+			{
+				trigger_error($this->language->lang('NO_USERS') . adm_back_link($this->u_action), E_USER_WARNING);
+			}
+
+			// Linking lets one account switch into the other, so it must not give access to more than the admin has
+			if ($this->user->data['user_type'] != USER_FOUNDER)
+			{
+				$this->check_link_privileges(array_merge($id_ary, array($current_account)));
+			}
+
 			$id_ary = array_diff($id_ary, $this->linking_service->get_linked_accounts_of_array($current_account, $id_ary));
+
+			if (empty($id_ary))
+			{
+				trigger_error($this->language->lang('SUCCESSFUL_MULTI_LINK_CREATION') . adm_back_link($this->u_action));
+			}
 
 			$this->linking_service->create_links($current_account, $id_ary);
 
