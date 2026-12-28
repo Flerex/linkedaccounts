@@ -77,6 +77,29 @@ class linking_service
 	}
 
 	/**
+	 * Removes every link in which any of the given accounts takes part
+	 *
+	 * @param array $user_ids IDs of the accounts
+	 *
+	 * @return void
+	 */
+	public function remove_all_links(array $user_ids): void
+	{
+		if (!$user_ids)
+		{
+			return;
+		}
+
+		$user_ids = array_map('intval', $user_ids);
+
+		$sql = 'DELETE FROM ' . $this->linkedaccounts_table . '
+			WHERE ' . $this->db->sql_in_set('user_id', $user_ids) . '
+				OR ' . $this->db->sql_in_set('linked_user_id', $user_ids);
+
+		$this->db->sql_query($sql);
+	}
+
+	/**
 	 * Checks whether the account is already linked to the account
 	 * trying to be linked to
 	 *

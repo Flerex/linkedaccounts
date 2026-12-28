@@ -56,7 +56,7 @@ class main_listener implements EventSubscriberInterface
 
 
 	/**
-	 * Used for the posting_as feature to hold the value of the old $user global variable when overriding it
+	 * Used for the posting_as feature to hold the value of the old $user->data when overriding it
 	 * to trick phpBB it's posting as another user.
 	 *
 	 * @var array
@@ -174,7 +174,10 @@ class main_listener implements EventSubscriberInterface
 		foreach ($linked_accounts as $linked_account)
 		{
 			$this->template->assign_block_vars('switchable_account', array(
-				'SWITCH_LINK' => $this->helper->route('flerex_linkedaccounts_switch', array('account_id' => $linked_account['user_id'])),
+				'SWITCH_LINK' => $this->helper->route('flerex_linkedaccounts_switch', array(
+					'account_id' => $linked_account['user_id'],
+					'hash'       => generate_link_hash('flerex_linkedaccounts_switch'),
+				)),
 				'AVATAR'      => phpbb_get_user_avatar($linked_account),
 				'NAME'        => get_username_string('no_profile', $linked_account['user_id'], $linked_account['username'], $linked_account['user_colour']),
 			));
@@ -193,7 +196,7 @@ class main_listener implements EventSubscriberInterface
 	 */
 	public function cleanup_table(data $event): void
 	{
-		$this->linking_service->remove_links($event['user_ids']);
+		$this->linking_service->remove_all_links($event['user_ids']);
 	}
 
 	/**
@@ -278,7 +281,8 @@ class main_listener implements EventSubscriberInterface
 		// Retrieve the account selected from the dropdown menu
 		$poster_id = $this->request->variable('posting_as', $default_value);
 
-		if (!$this->auth->acl_get('u_post_as_account') // user must have permissions
+		if ($this->request->is_set_post('save') // drafts belong to the account writing them
+			|| !$this->auth->acl_get('u_post_as_account') // user must have permissions
 			|| $poster_id == $default_value // “poster as” should be changed
 			|| !$this->linking_service->can_switch_to($poster_id) // the new account should be linked && login-able (not banned, inactive, etc.)
 		)
@@ -294,13 +298,13 @@ class main_listener implements EventSubscriberInterface
 		 * Moreover, once posting.php is finished, loading phpBB again from another file will again recompute the data
 		 * for the correct user stored in the cookie, so changes will be overridden anyway.
 		 *
-		 * The only exception where we will reassign $user and $auth is when there was an error in posting.php, so the
+		 * The only exception where we will reassign $user->data and $auth is when there was an error in posting.php, so the
 		 * error is shown as the current user (e.g. if we didn't do this and there was a error when posting without
 		 * permissions the navbar would show the wrong user's username).
 		 *
 		 */
 
-		$this->user_backup = $this->user;
+		$this->user_backup = $this->user->data;
 
 		$userdata = $this->auth_service->get_user($poster_id);
 
@@ -321,7 +325,7 @@ class main_listener implements EventSubscriberInterface
 		if ((count($event['error']) || !$event['submit']) && $this->user_backup)
 		{
 			// We are back to the actual user doing the action
-			$this->user = $this->user_backup;
+			$this->user->data = $this->user_backup;
 			$this->auth->acl($this->user->data);
 		}
 	}
