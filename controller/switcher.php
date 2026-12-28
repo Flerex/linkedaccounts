@@ -86,10 +86,18 @@ class switcher
 	 */
 	public function handle(int $account_id)
 	{
+		$valid_hash = check_link_hash($this->request->variable('hash', ''), 'flerex_linkedaccounts_switch');
+
 		if ($this->request->is_ajax())
 		{
-
-			if (!$this->auth->acl_get('u_switch_accounts'))
+			if (!$valid_hash)
+			{
+				$data = array(
+					'MESSAGE_TITLE' => $this->user->lang('ERROR'),
+					'MESSAGE_TEXT'  => $this->user->lang('FORM_INVALID'),
+				);
+			}
+			else if (!$this->auth->acl_get('u_switch_accounts'))
 			{
 				$data = array(
 					'MESSAGE_TITLE' => $this->user->lang('ERROR'),
@@ -119,6 +127,11 @@ class switcher
 
 			$json_response = new json_response();
 			$json_response->send($data);
+		}
+
+		if (!$valid_hash)
+		{
+			throw new http_exception(403, 'FORM_INVALID');
 		}
 
 		if (!$this->auth->acl_get('u_switch_accounts'))
